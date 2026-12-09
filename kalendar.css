@@ -1,0 +1,159 @@
+/* --- ZÁKLADNÍ CONTAINER (Bílý box) --- */
+#gcal-events-wrapper {
+    background-color: #ffffff !important;
+    border-top: 8px solid #298DC0 !important; /* Silná modrá linka nahoře */
+    border-radius: 15px !important;            /* Zaoblené rohy */
+    padding: 30px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06) !important;
+    margin-top: 20px;
+    font-family: Arial, sans-serif !important;
+}
+
+/* --- HLAVIČKA DNE (Datum a den v týdnu) --- */
+.gcal-date-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eaeaea;
+    padding-bottom: 8px;
+    color: #000 !important;
+}
+
+.gcal-date-header:first-child {
+    margin-top: 0;
+}
+
+/* --- ŘÁDEK UDÁLOSTI --- */
+.gcal-event-row {
+    display: flex;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.gcal-event-row:hover {
+    background-color: rgba(41, 141, 192, 0.05) !important;
+}
+
+.gcal-time {
+    flex: 0 0 150px; /* Šířka pro čas/datum */
+    padding-right: 15px;
+    color: #444 !important;
+    font-size: 0.95em;
+}
+
+.gcal-title-wrap {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    color: #000 !important;
+    font-weight: 500;
+}
+
+.gcal-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 15px;
+    flex-shrink: 0;
+    position: relative;
+    top: 4px;
+}
+
+/* --- MODÁLNÍ OKNO --- */
+.gcal-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 9999;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+.gcal-modal-content {
+    background-color: #ffffff !important;
+    padding: 40px !important;
+    border-radius: 15px !important;
+    width: 90% !important;
+    max-width: 600px !important;
+    position: absolute !important;
+    top: 50% !important; left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    border-top: 8px solid #298DC0 !important;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3) !important;
+}
+
+.gcal-modal-title {
+    font-size: 1.6em !important;
+    font-weight: bold !important;
+    margin-bottom: 20px !important;
+}
+
+.gcal-detail-item {
+    margin-bottom: 12px !important;
+    line-height: 1.5 !important;
+}
+
+.gcal-label {
+    color: #298DC0 !important;
+    font-weight: bold !important;
+    margin-right: 8px !important;
+}
+
+.gcal-modal-close {
+    position: absolute; top: 15px; right: 20px;
+    font-size: 30px; cursor: pointer; color: #aaa !important;
+}
+
+/* --- TLAČÍTKO PRO SOUBOR V MODALU --- */
+.gcal-attachment-wrapper {
+    margin-top: 25px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid #eee !important;
+}
+
+.gcal-attachment-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    background-color: #298DC0 !important;
+    color: #ffffff !important;
+    padding: 12px 20px !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    transition: background 0.3s !important;
+}
+
+.gcal-attachment-btn:hover {
+    background-color: #1a6d96 !important;
+}
+
+/* --- SPODNÍ TLAČÍTKA (Modrá a odsunutá) --- */
+.gcal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 50px !important;
+}
+
+#gcal-print-btn, #gcal-subscribe-btn {
+    padding: 12px 24px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-size: 0.9em !important;
+    font-weight: bold !important;
+    border: none !important;
+    background-color: #298DC0 !important;
+    color: #ffffff !important;
+    transition: 0.3s !important;
+}
+
+#gcal-print-btn:hover, #gcal-subscribe-btn:hover {
+    background-color: #1a6d96 !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
