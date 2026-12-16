@@ -2,28 +2,28 @@
    !!!!!!!!DŮLEŽITÉ - POUZE ÚSTŘEDÍ - PONECHAT A NEKOPÍROVAT - DŮLEŽITÉ!!!!!!!!!
    ================================================================================== */
 
-/* Kontejner galerie (Photo Gallery Container) */
+/* Kontejner galerie */
 .photo-gallery {
   display: grid;
-  /* Automaticky poskládá sloupce podle šířky obrazovky (min. 240px na fotku) */
+  /* Sloupce (min 240px) */
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px; /* Mezery mezi obrázky */
+  gap: 16px; /* Mezery */
   margin: 20px 0;
 }
 
-/* Jednotlivé obrázky (Gallery Images) */
+/* Obrázky */
 .photo-gallery img {
   width: 100% !important;
-  height: 240px !important;          /* Vynutí jednotnou výšku */
+  height: 240px !important;          /* Jednotná výška */
   max-width: none !important;
-  object-fit: cover !important;      /* Ořízne fotku tak, aby se nedeformovala */
+  object-fit: cover !important;      /* Ořez */
   border-radius: 12px;
   display: block;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Jemné zvětšení po najetí myší (Hover Effect) */
+/* Hover efekt */
 .photo-gallery img:hover {
   transform: scale(1.02);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
@@ -36,22 +36,21 @@
 
 
 /* ==========================================================================
-   styles.css – vlastní styly doplňující / přepisující styly editačního systému
-   Barvy jsou v proměnných v :root hned níže. Změna barvy = změna jednoho řádku.
+   Vlastní úpravy
    ========================================================================== */
 
 :root {
-    --site-blue: #298dc0;          /* hlavní modrá */
-    --site-blue-rgb: 41, 141, 192; /* stejná modrá pro rgba() */
-    --site-blue-dark: #1a6d96;     /* tmavší modrá (hover, aktivní stavy) */
-    --site-bg: #e0ecf5;            /* světle modré pozadí stránky a sekcí */
-    --site-text: #37383b;          /* tmavě šedý text nadpisů */
-    --table-bg: #F4F9FC;           /* pozadí tabulek v obsahu stránky */
+        --site-blue: #298dc0;          /* Hlavní modrá */
+    --site-blue-rgb: 41, 141, 192; /* RGB modrá */
+    --site-blue-dark: #1a6d96;     /* Tmavší modrá (hover) */
+    --site-bg: #e0ecf5;            /* Pozadí stránky */
+    --site-text: #37383b;          /* Text nadpisů */
+    --table-bg: #F4F9FC;           /* Pozadí tabulek */
 }
 
 
 /* ==========================================================================
-   1. ZÁKLAD
+   ZÁKLAD
    ========================================================================== */
 
 html {
@@ -73,14 +72,14 @@ a:hover {
     color: var(--site-blue);
 }
 
-/* Sjednocení barevných tříd na modrou */
+/* Modré třídy */
 .blue,
 .red,
 .error {
     color: var(--site-blue);
 }
 
-/* Modré písmo pro nadpisy článků a (případné) kategorie */
+/* Nadpisy a kategorie */
 .category-box ul li a,
 .category-box h3,
 a h2 {
@@ -92,7 +91,7 @@ a h2 {
     color: var(--site-blue-dark) !important;
 }
 
-/* Odkazy na soubory ke stažení */
+/* Soubory ke stažení */
 a[href*="stahnout_soubor.php"] {
     color: var(--site-blue) !important;
     text-decoration: none !important;
@@ -102,13 +101,13 @@ a[href*="stahnout_soubor.php"] i.fa {
     color: var(--site-blue) !important;
 }
 
-/* Barva označeného textu */
+/* Výběr textu */
 ::selection {
     background: var(--site-blue) !important;
     color: #fff !important;
 }
 
-/* Starší Firefox (musí být zvlášť, jinak by starší prohlížeč zahodil celé pravidlo) */
+/* Podpora Firefox */
 ::-moz-selection {
     background: var(--site-blue) !important;
     color: #fff !important;
@@ -120,7 +119,7 @@ a[href*="stahnout_soubor.php"] i.fa {
     color: #fff !important;
 }
 
-/* Tooltip (nápověda po najetí na ikony) */
+/* Nápověda (tooltip) */
 .tooltip-inner {
     background-color: var(--site-blue) !important;
 }
@@ -131,20 +130,20 @@ a[href*="stahnout_soubor.php"] i.fa {
 
 
 /* ==========================================================================
-   2. SKRYTÉ PRVKY
+   SKRYTÉ PRVKY
    ========================================================================== */
 
-/* Duplicitní nadpis h3 na stránkách a v článcích */
+/* Duplicitní h3 */
 h3.animate-onscroll.no-margin-top {
     display: none !important;
 }
 
-/* Oznámení – skrytí sloupce s podrobnostmi */
+/* Podrobnosti oznámení */
 div.col-lg-4:has(table.project-details) {
     display: none !important;
 }
 
-/* Audio přehrávač a všechny jeho součásti */
+/* Audio přehrávač */
 .audio-current-class,
 .audio-progress,
 .audio-duration,
@@ -154,13 +153,12 @@ div.col-lg-4:has(table.project-details) {
     display: none !important;
 }
 
-/* Tlačítko pro návrat na začátek stránky */
+/* Tlačítko nahoru */
 #button-to-top {
     display: none !important;
 }
 
-/* Box s kategoriemi v sidebaru
-   (hover pravidlo níže je při skrytém boxu neúčinné, ponecháno pro případ opětovného zobrazení) */
+/* Kategorie v sidebaru */
 .sidebar-box.category-box {
     display: none !important;
 }
@@ -169,14 +167,14 @@ div.col-lg-4:has(table.project-details) {
     color: var(--site-blue) !important;
 }
 
-/* Google překladač v zápatí */
+/* Google překladač */
 .goog-te-gadget-simple {
     display: none !important;
 }
 
 
 /* ==========================================================================
-   3. HLAVIČKA
+   HLAVIČKA
    ========================================================================== */
 
 #main-header,
@@ -184,7 +182,7 @@ div.col-lg-4:has(table.project-details) {
     color: var(--site-blue);
 }
 
-/* Obrázky v hlavičce – bez deformace, zachování poměru stran */
+/* Obrázky v hlavičce */
 #main-header img {
     width: auto !important;
     height: auto !important;
@@ -209,7 +207,7 @@ div.col-lg-4:has(table.project-details) {
 
 
 /* ==========================================================================
-   4. NAVIGACE A MENU
+   NAVIGACE A MENU
    ========================================================================== */
 
 #lower-header {
@@ -227,7 +225,7 @@ div.col-lg-4:has(table.project-details) {
 }
 
 #navigation > li:first-child {
-    border-left: none !important; /* levá čára u „domečku“ */
+    border-left: none !important; /* Levá čára */
 }
 
 #navigation > li > a,
@@ -236,7 +234,7 @@ div.col-lg-4:has(table.project-details) {
     border-bottom: 1px solid var(--site-blue);
 }
 
-/* Aktivní položky a hover */
+/* Aktivní a hover */
 #navigation > li:hover > a,
 #navigation > li:hover > span,
 #navigation > li.current-menu-item > a,
@@ -252,7 +250,7 @@ div.col-lg-4:has(table.project-details) {
     background: var(--site-blue);
 }
 
-/* Ikony v menu */
+/* Ikony */
 #navigation > li > a:after,
 #navigation > li > span:after,
 #navigation li ul li > a:after,
@@ -260,7 +258,7 @@ div.col-lg-4:has(table.project-details) {
     color: #fff;
 }
 
-/* Speciální tlačítko (Donate apod.) */
+/* Speciální tlačítko */
 #navigation li.donate-button,
 #navigation li.donate-button:hover {
     background: var(--site-blue);
@@ -278,7 +276,7 @@ div.col-lg-4:has(table.project-details) {
     color: #fff !important;
 }
 
-/* Stisknutý / aktivní stav (modré pozadí, bílý text) */
+/* Aktivní stav */
 #navigation li:active > a,
 #navigation li:focus > a,
 #navigation li:active > span,
@@ -297,12 +295,12 @@ div.col-lg-4:has(table.project-details) {
     color: #fff !important;
 }
 
-/* Vyhledávací pole – ohraničení lupy */
+/* Lupa vyhledávání */
 #str_vyhledavaci_pole .icon-search {
     border: 3px solid var(--site-blue);
 }
 
-/* Mobilní tlačítko menu – zobrazeno jen na mobilu */
+/* Mobilní tlačítko */
 #menu-button {
     display: none !important;
 }
@@ -334,7 +332,7 @@ div.col-lg-4:has(table.project-details) {
 
 
 /* ==========================================================================
-   5. NEWSLETTER
+   NEWSLETTER
    ========================================================================== */
 
 .newsletter-form input[type="submit"] {
@@ -358,7 +356,7 @@ div.col-lg-4:has(table.project-details) {
     border-bottom-color: #fff !important;
 }
 
-/* Tlačítko pro odběr novinek */
+/* Tlačítko odběru */
 #odesli_odber_novinek {
     background-color: var(--site-blue) !important;
     color: #fff !important;
@@ -374,7 +372,7 @@ div.col-lg-4:has(table.project-details) {
 
 
 /* ==========================================================================
-   6. OZNÁMENÍ NA ÚVODNÍ STRÁNCE
+   OZNÁMENÍ (ÚVOD)
    ========================================================================== */
 
 .banner-rotator-content {
@@ -387,7 +385,7 @@ div.col-lg-4:has(table.project-details) {
     color: #fff !important;
 }
 
-/* Tlačítko „Detaily“ – bílé s modrým textem, při interakci tmavě modré */
+/* Tlačítko detaily */
 .banner-rotator-content .button.button-arrow {
     background-color: #fff !important;
     color: var(--site-blue) !important;
@@ -402,10 +400,10 @@ div.col-lg-4:has(table.project-details) {
 
 
 /* ==========================================================================
-   7. TLAČÍTKA
+   TLAČÍTKA
    ========================================================================== */
 
-/* „Číst dál“ */
+/* Číst dál */
 .button.read-more-button {
     background-color: var(--site-blue) !important;
     color: #fff !important;
@@ -424,7 +422,7 @@ div.col-lg-4:has(table.project-details) {
     color: #fff !important;
 }
 
-/* Ostatní tlačítka .button-arrow */
+/* Ostatní tlačítka */
 .button.button-arrow {
     background-color: var(--site-blue) !important;
     color: #fff !important;
@@ -434,7 +432,7 @@ div.col-lg-4:has(table.project-details) {
     background-color: var(--site-blue-dark) !important;
 }
 
-/* Neaktivní tlačítka (Poslední / šipka) – modrý hover */
+/* Neaktivní tlačítka */
 a.button.disabled:hover {
     background-color: var(--site-blue) !important;
     border-color: var(--site-blue) !important;
@@ -446,7 +444,7 @@ a.button.disabled:hover i {
     color: #fff !important;
 }
 
-/* Šipky v carouselu – vycentrování ikony a modrý hover */
+/* Šipky v carouselu */
 .owl-header .carousel-arrows span {
     display: inline-flex !important;
     justify-content: center !important;
@@ -463,7 +461,7 @@ a.button.disabled:hover i {
 
 
 /* ==========================================================================
-   8. STRÁNKOVÁNÍ
+   STRÁNKOVÁNÍ
    ========================================================================== */
 
 .numeric-pagination a.button.active-button,
@@ -479,7 +477,7 @@ a.button.disabled:hover i {
 
 
 /* ==========================================================================
-   9. ZÁPATÍ
+   ZÁPATÍ
    ========================================================================== */
 
 #main-footer,
@@ -503,23 +501,23 @@ a.button.disabled:hover i {
     color: #fff !important;
 }
 
-/* Jemná linka nad copyrightem (musí být až za pravidlem s border: none) */
+/* Linka nad copyrightem */
 #lower-footer {
     border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
 
 /* ==========================================================================
-   10. SEKCE, NADPISY STRÁNEK A BLOKY OBSAHU
+   SEKCE A OBSAH
    ========================================================================== */
 
-/* Světle modré pozadí sekcí */
+/* Pozadí sekcí */
 .section,
 .gray-bg {
     background-color: var(--site-bg) !important;
 }
 
-/* Bílá sekce s nadpisem stránky */
+/* Nadpis stránky */
 .section.page-heading {
     background-color: #fff !important;
     border-bottom: none !important;
@@ -533,12 +531,12 @@ a.button.disabled:hover i {
     color: var(--site-text) !important;
 }
 
-/* Bílá sekce se sliderem */
+/* Sekce se sliderem */
 .section.full-width-slider-section {
     background-color: #fff !important;
 }
 
-/* Modrý blok s údaji o události (ikona + text) */
+/* Blok události */
 .event-meta-block {
     background-color: var(--site-blue) !important;
     padding: 20px !important;
@@ -562,7 +560,7 @@ a.button.disabled:hover i {
 .event-meta-block p {
     color: #fff !important;
     margin: 0 0 5px 0 !important;
-    padding-left: 50px !important; /* odsazení textu od ikony */
+    padding-left: 50px !important; /* Odsazení */
     display: block;
 }
 
@@ -570,7 +568,7 @@ a.button.disabled:hover i {
     font-weight: bold;
 }
 
-/* Ozdobné počáteční písmeno (dropcap) */
+/* Iniciála */
 .dropcap.squared {
     background-color: var(--site-blue) !important;
 }
@@ -580,7 +578,7 @@ a.button.disabled:hover i {
     color: #fff !important;
 }
 
-/* Bublina (zvýrazněný box s obsahem) */
+/* Bublina */
 .bublina {
     background: #fff;
     border-radius: 16px;
@@ -611,10 +609,10 @@ a.button.disabled:hover i {
 
 
 /* ==========================================================================
-   11. VYHLEDÁVÁNÍ – TABY
+   VYHLEDÁVÁNÍ (TABY)
    ========================================================================== */
 
-/* Obecné přepínače */
+/* Přepínače */
 .nav-tabs li a h6 {
     color: var(--site-blue) !important;
     margin: 0;
@@ -666,10 +664,10 @@ a.button.disabled:hover i {
 
 
 /* ==========================================================================
-   12. GALERIE
+   GALERIE
    ========================================================================== */
 
-/* Filtry – rozbalovací seznamy */
+/* Filtry - selecty */
 .media-filters .filter-dropdown > li > span {
     background-color: var(--site-blue) !important;
     color: #fff !important;
@@ -680,7 +678,7 @@ a.button.disabled:hover i {
     color: #fff !important;
 }
 
-/* Filtry – tlačítka řazení */
+/* Filtry - řazení */
 .media-filters .filter-sorting .order-group button {
     background-color: var(--site-blue) !important;
     color: #fff !important;
@@ -694,7 +692,7 @@ a.button.disabled:hover i {
     color: #fff !important;
 }
 
-/* Filtry – vnitřek rozbaleného menu */
+/* Vnitřek menu */
 .media-filters .filter-dropdown ul li.filter {
     background: #fff;
     color: var(--site-blue);
@@ -717,10 +715,10 @@ a.button.disabled:hover i {
 
 
 /* ==========================================================================
-   13. GALERIE – FANCYBOX
+   FANCYBOX
    ========================================================================== */
 
-/* Horní lišta s tlačítky */
+/* Horní lišta */
 .fancybox-toolbar .fancybox-button {
     background: rgba(30, 30, 30, 0.6) !important;
     color: #fff !important;
@@ -732,7 +730,7 @@ a.button.disabled:hover i {
     color: #fff !important;
 }
 
-/* Navigační šipky vlevo / vpravo */
+/* Navigační šipky */
 .fancybox-navigation .fancybox-button {
     background-color: transparent !important;
     padding: 0 !important;
@@ -754,13 +752,13 @@ a.button.disabled:hover i {
     transform: scale(1.1) !important;
 }
 
-/* Lišta postupu slideshow */
+/* Progress bar */
 .fancybox-progress {
     background: var(--site-blue) !important;
     height: 3px !important;
 }
 
-/* Náhledy v dolní liště */
+/* Náhledy */
 .fancybox-thumbs-active:before {
     border: 4px solid var(--site-blue) !important;
     opacity: 1 !important;
@@ -771,17 +769,17 @@ a.button.disabled:hover i {
     opacity: 0.7 !important;
 }
 
-/* Ikony v tlačítkách berou barvu z vlastnosti color */
+/* Barva ikon */
 .fancybox-button svg path {
     fill: currentColor !important;
 }
 
 
 /* ==========================================================================
-   14. GALERIE V SIDEBARU (IMAGE-BANNER)
+   SIDEBAR BANNER
    ========================================================================== */
 
-/* Modré pozadí celého boxu i odkazu, bez červené linky a stínu */
+/* Modré pozadí */
 #sidebar .sidebar-box.image-banner,
 #sidebar .sidebar-box.image-banner a,
 a.image-banner {
@@ -800,7 +798,7 @@ a.image-banner {
     line-height: 1.3 !important;
 }
 
-/* Čisté bílé tlačítko */
+/* Bílé tlačítko */
 #sidebar .sidebar-box.image-banner .button {
     display: inline-block !important;
     background-color: #fff !important;
@@ -821,37 +819,37 @@ a.image-banner {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
 }
 
-/* Skrytí šipky v tlačítku */
+/* Skrytí šipky */
 #sidebar .sidebar-box.image-banner .button:after {
     display: none !important;
 }
 
 
 /* ==========================================================================
-   15. TLAČÍTKA – BANNERY (řazení, vzhled, skrytí prvků)
+   BANNERY - TLAČÍTKA
    ========================================================================== */
 
-/* 1. Skrytí nežádoucích prvků uvnitř bannerů */
+/* Skrytí ikon */
 .banner-wrapper .banner i.icons {
     display: none !important;
 }
 
-/* Povinný popisek (p), který systém nutí zadávat */
+/* Skrytí popisku */
 .banner-wrapper a.banner p {
     display: none !important;
 }
 
 
-/* 2. Kontejner (flexbox) – zalamování a centrování */
+/* Kontejner (flex) */
 .banners-inline {
     display: flex !important;
     flex-wrap: wrap !important;
-    justify-content: center !important; /* vycentruje zbývající tlačítka na spodním řádku */
+    justify-content: center !important; /* Centrování */
     gap: 15px !important;
     width: 100% !important;
 }
 
-/* Základní mřížka (fallback pro víc než 12 položek) */
+/* Mřížka (fallback) */
 .banners-inline .banner-wrapper {
     flex: 0 1 calc(25% - 15px) !important;
     min-width: 240px !important;
@@ -859,12 +857,7 @@ a.image-banner {
     box-sizing: border-box !important;
 }
 
-/* Chytrá mřížka podle počtu tlačítek (jen od 992 px výš).
-   Pravidlo: 1–4 tlačítka = jeden řádek, 5+ tlačítek = dva řádky,
-   horní řádek = ceil(N/2), spodní řádek = floor(N/2).
-   flex-shrink: 0 je klíčové – bez něj by se prohlížeč „půjčil“ místo zmenšením
-   tlačítek a vešlo by se jich do řádku víc (původní bug: 5 tlačítek = 4+1 místo 3+2).
-   Pod 992 px rozhodují media queries na konci této sekce. */
+/* Responzivní mřížka */
 @media (min-width: 992px) {
 
     /* 1 tlačítko */
@@ -917,7 +910,7 @@ a.image-banner {
 }
 
 
-/* 3. Vzhled samotného tlačítka (pilulka) */
+/* Styl tlačítka (pilulka) */
 .banner-wrapper a.banner {
     border: 6px solid var(--site-blue) !important;
     border-radius: 40px !important;
@@ -934,11 +927,11 @@ a.image-banner {
     width: 100% !important;
     max-width: 100% !important;
     margin: 5px auto !important;
-    box-sizing: border-box !important; /* započítá border do šířky */
+    box-sizing: border-box !important; /* Box-sizing */
 }
 
 
-/* 4. Logo (ikona před textem) */
+/* Logo v tlačítku */
 .banner-wrapper a.banner::before {
     content: "" !important;
     display: block !important;
@@ -952,19 +945,19 @@ a.image-banner {
 }
 
 
-/* 5. Text uvnitř tlačítka (h4) */
+/* Text (h4) */
 .banner-wrapper a.banner h4 {
     font-size: 18px !important;
     color: var(--site-text) !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
     margin: 0 !important;
-    white-space: nowrap !important; /* žádné zalomení na dva řádky */
+    white-space: nowrap !important; /* Bez zalomení */
     flex: 1 1 auto !important;
 }
 
 
-/* 6. Hover */
+/* Hover */
 .banner-wrapper a.banner:hover {
     background-color: var(--site-blue) !important;
     transform: scale(1.02) !important;
@@ -975,7 +968,7 @@ a.image-banner {
 }
 
 
-/* 7. Tablet a mobil */
+/* Mobil a tablet */
 @media (max-width: 991px) {
     .banners-inline .banner-wrapper {
         max-width: 100% !important;
@@ -991,9 +984,7 @@ a.image-banner {
 
 
 /* ==========================================================================
-   16. CHYBA 404 – OPRAVA
-   Platí jen pro sloupec, který má přímo uvnitř <blockquote> (stránka 404),
-   aby se neovlivnily ostatní stránky (např. články na úvodní stránce).
+   CHYBA 404
    ========================================================================== */
 
 #content section.full-width-bg.gray-bg .col-lg-12:has(> blockquote) {
@@ -1013,9 +1004,7 @@ a.image-banner {
 
 
 /* ==========================================================================
-   17. TABULKY V OBSAHU
-   Barva pozadí se mění v :root v proměnné --table-bg.
-   Platí pro všechny tabulky uvnitř #content (včetně buněk).
+   TABULKY
    ========================================================================== */
 
 #content table,
@@ -1026,8 +1015,7 @@ a.image-banner {
 
 
 /* ==========================================================================
-   18. LEVÝ SLOUPEC (SIDEBAR)
-   Boxy v sidebaru mají stejné pozadí jako stránka (--site-bg).
+   SIDEBAR
    ========================================================================== */
 
 #sidebar .sidebar-box.white {
